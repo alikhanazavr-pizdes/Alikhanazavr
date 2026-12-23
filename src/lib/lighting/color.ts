@@ -8,8 +8,8 @@ export const GEL_THRESHOLD_MIRED = 15;
 
 /**
  * LEE Filters mired shifts: 204, 205, 206, 223 (CTO) and 201, 202, 203, 218 (CTB).
- * NOT YET CHECKED against leefilters.com: the site was unreachable at the time of
- * writing, so the values come from secondary sources quoting LEE. See DECISIONS.md.
+ * Source: "Mired Shift" on each colour page of https://leefilters.com/colour/,
+ * checked on 2026-12-23.
  */
 export const GELS: readonly Gel[] = [
   { name: "Full CTO", mired: 159 },
