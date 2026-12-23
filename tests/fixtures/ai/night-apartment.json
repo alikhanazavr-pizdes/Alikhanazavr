@@ -1,0 +1,177 @@
+{
+  "readable": true,
+  "scene": {
+    "summary": "Түнгі пәтер. Актер терезе жақтан түскен салқын жұмсақ жарықта отыр, артында жылы үстел шамы жанып тұр.",
+    "style": "low-key",
+    "contrast_stops": 3.5,
+    "atmosphere": "light-haze"
+  },
+  "camera": {
+    "distance_m": 2.5,
+    "height_m": 1.3,
+    "focal_mm": 50
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "observation": "Мұрын көлеңкесі кадрдың оң жағына түседі, шеті жұмсақ."
+    },
+    {
+      "id": "e2",
+      "observation": "Көзде төртбұрышты жарық дақ бар, сол жақ жоғарыда."
+    },
+    {
+      "id": "e3",
+      "observation": "Беттің оң жағы сол жағынан шамамен 3 стопқа қараңғы."
+    },
+    {
+      "id": "e4",
+      "observation": "Шаш пен иықтың оң жақ шетінде жіңішке жылы жиек бар."
+    },
+    {
+      "id": "e5",
+      "observation": "Арт жақта қосулы үстел шамы көрінеді, айналасы жылы."
+    },
+    {
+      "id": "e6",
+      "observation": "Беттегі ашық жерлер салқын көкшіл."
+    }
+  ],
+  "sources": [
+    {
+      "id": "key",
+      "role": "key",
+      "visible_in_frame": false,
+      "fixture": "LED панель 200W",
+      "source_type": "led",
+      "modifier": "софтбокс 90 см",
+      "azimuth_deg": -55,
+      "distance_m": 1.8,
+      "height_m": 2.0,
+      "quality": "soft",
+      "wb_offset_mired": -40,
+      "stops_vs_key": 0,
+      "confidence": "high",
+      "evidence_ids": [
+        "e1",
+        "e2",
+        "e6"
+      ],
+      "budget_alternative": "Терезеге ілінген ақ перде арқылы кез келген LED панель."
+    },
+    {
+      "id": "rim",
+      "role": "rim",
+      "visible_in_frame": false,
+      "fixture": "Вольфрам френель 300W",
+      "source_type": "tungsten",
+      "modifier": null,
+      "azimuth_deg": 145,
+      "distance_m": 2.5,
+      "height_m": 2.2,
+      "quality": "hard",
+      "wb_offset_mired": 80,
+      "stops_vs_key": -1,
+      "confidence": "medium",
+      "evidence_ids": [
+        "e4"
+      ],
+      "budget_alternative": "Рефлекторлы үй шамы, жылы лампамен."
+    },
+    {
+      "id": "fill",
+      "role": "fill",
+      "visible_in_frame": false,
+      "fixture": "LED түтік 60 см",
+      "source_type": "led",
+      "modifier": null,
+      "azimuth_deg": 60,
+      "distance_m": 2.4,
+      "height_m": 1.2,
+      "quality": "medium",
+      "wb_offset_mired": -20,
+      "stops_vs_key": -3,
+      "confidence": "low",
+      "evidence_ids": [
+        "e3"
+      ],
+      "budget_alternative": "Ақ пенопласт тақта."
+    },
+    {
+      "id": "lamp",
+      "role": "practical",
+      "visible_in_frame": true,
+      "fixture": "Үстел шамы",
+      "source_type": "tungsten",
+      "modifier": null,
+      "azimuth_deg": 165,
+      "distance_m": 3.2,
+      "height_m": 0.9,
+      "quality": "medium",
+      "wb_offset_mired": 150,
+      "stops_vs_key": -0.5,
+      "confidence": "high",
+      "evidence_ids": [
+        "e5"
+      ],
+      "budget_alternative": "Диммері бар кәдімгі үстел шамы."
+    }
+  ],
+  "grip": [
+    {
+      "type": "flag",
+      "azimuth_deg": -95,
+      "distance_m": 1.2,
+      "purpose": "Негізгі жарықты артқы қабырғаға түсірмеу."
+    },
+    {
+      "type": "curtain",
+      "azimuth_deg": -150,
+      "distance_m": 3.0,
+      "purpose": "Көшеден түсетін бөгде жарықты жабу."
+    }
+  ],
+  "techniques": [],
+  "setup_steps": [
+    {
+      "order": 1,
+      "source_id": "lamp",
+      "action": "Үстел шамын қой да, жарығын азайт.",
+      "check": "Мониторда шамның өзі ағарып кетпейді, жиегі көрінеді."
+    },
+    {
+      "order": 2,
+      "source_id": "key",
+      "action": "Софтбоксты сол жаққа, көзден жоғары қой.",
+      "check": "Мұрын көлеңкесі оңға төмен түседі, көзде жарық дақ бар."
+    },
+    {
+      "order": 3,
+      "source_id": "rim",
+      "action": "Френельді оң жақ арттан иыққа бағытта.",
+      "check": "Шаш пен иықта жіңішке жылы жиек пайда болады."
+    },
+    {
+      "order": 4,
+      "source_id": "fill",
+      "action": "Түтікті оң жаққа бәсең қуатпен қос.",
+      "check": "Көлеңкелі бетте көз әрең көрінеді, толық қараймайды."
+    },
+    {
+      "order": 5,
+      "source_id": null,
+      "action": "Негізгі жарықтың жанына флаг қой.",
+      "check": "Артқы қабырға қараңғы күйінде қалады."
+    }
+  ],
+  "safety_notes": [
+    "Әр стативке құм салынған қап қой.",
+    "Вольфрам шам қатты қызады: пердеден алыс ұста, қолғап ки.",
+    "Кабельдерді жүретін жерге таспамен жапсыр."
+  ],
+  "grading_notes": "Көлеңкедегі көкшіл реңк түс өңдеуден шығуы мүмкін.",
+  "uncertainties": [
+    "Толтырушы шам орнына қабырғадан шағылған жарық болуы мүмкін."
+  ],
+  "ai_prompt_en": "Low-key night interior, a person seated in a quiet apartment, soft cool window-like key light from high camera left, gentle falloff across the face with the far side about three stops darker, thin warm hard rim light on the hair and shoulder from behind right, small glowing table lamp in the background, light haze catching the lamp glow, deep but readable shadows, muted cool and amber palette, 50mm lens, shallow depth of field, eye-level medium shot, calm and intimate cinematic atmosphere, fine film grain"
+}

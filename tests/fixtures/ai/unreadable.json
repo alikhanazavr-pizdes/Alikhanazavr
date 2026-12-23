@@ -1,0 +1,25 @@
+{
+  "readable": false,
+  "scene": {
+    "summary": "Кадр тым қараңғы әрі бұлыңғыр.",
+    "style": "low-key",
+    "contrast_stops": 0,
+    "atmosphere": "none"
+  },
+  "camera": {
+    "distance_m": 3,
+    "height_m": 1.5,
+    "focal_mm": 50
+  },
+  "evidence": [],
+  "sources": [],
+  "grip": [],
+  "techniques": [],
+  "setup_steps": [],
+  "safety_notes": [],
+  "grading_notes": "Бағалау мүмкін емес.",
+  "uncertainties": [
+    "Кадр тым қараңғы: көлеңке бағыты да, жарық көзі де көрінбейді. Айқынырақ кадр жүктеңіз."
+  ],
+  "ai_prompt_en": ""
+}

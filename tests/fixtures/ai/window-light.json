@@ -1,0 +1,100 @@
+{
+  "readable": true,
+  "scene": {
+    "summary": "Күндізгі бөлме. Жарық оң жақтағы үлкен терезеден түседі.",
+    "style": "natural",
+    "contrast_stops": 2,
+    "atmosphere": "none"
+  },
+  "camera": {
+    "distance_m": 3,
+    "height_m": 1.5,
+    "focal_mm": 35
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "observation": "Кадрдың оң жағында терезенің шеті көрінеді."
+    },
+    {
+      "id": "e2",
+      "observation": "Бет көлеңкесі солға түседі, шеті өте жұмсақ."
+    },
+    {
+      "id": "e3",
+      "observation": "Беттің сол жағы оң жағынан шамамен 2 стопқа қараңғы."
+    }
+  ],
+  "sources": [
+    {
+      "id": "window",
+      "role": "key",
+      "visible_in_frame": true,
+      "fixture": "Терезе жарығы",
+      "source_type": "daylight",
+      "modifier": "ақ перде (диффузия)",
+      "azimuth_deg": 75,
+      "distance_m": 2.0,
+      "height_m": 1.6,
+      "quality": "soft",
+      "wb_offset_mired": -54,
+      "stops_vs_key": 0,
+      "confidence": "high",
+      "evidence_ids": [
+        "e1",
+        "e2"
+      ],
+      "budget_alternative": "Терезе жоқ болса, ақ мата арқылы LED панель."
+    },
+    {
+      "id": "room",
+      "role": "ambient",
+      "visible_in_frame": false,
+      "fixture": "Бөлмеден шағылған жарық",
+      "source_type": "daylight",
+      "modifier": null,
+      "azimuth_deg": -90,
+      "distance_m": 2.5,
+      "height_m": 1.5,
+      "quality": "soft",
+      "wb_offset_mired": -30,
+      "stops_vs_key": -2,
+      "confidence": "medium",
+      "evidence_ids": [
+        "e3"
+      ],
+      "budget_alternative": "Ақ қабырға не ақ тақта."
+    }
+  ],
+  "grip": [
+    {
+      "type": "reflector",
+      "azimuth_deg": -80,
+      "distance_m": 1.5,
+      "purpose": "Көлеңкелі жақты сәл көтеру."
+    }
+  ],
+  "techniques": [],
+  "setup_steps": [
+    {
+      "order": 1,
+      "source_id": "window",
+      "action": "Терезеге жұқа ақ перде іл.",
+      "check": "Бет көлеңкесінің шеті жұмсарады."
+    },
+    {
+      "order": 2,
+      "source_id": "room",
+      "action": "Сол жаққа ақ тақта қой.",
+      "check": "Көлеңкелі беттің бөлшектері көрінеді."
+    }
+  ],
+  "safety_notes": [
+    "Рефлектордың стативін құм салынған қаппен бекіт."
+  ],
+  "grading_notes": "Түс өңдеудің айқын белгісі жоқ.",
+  "uncertainties": [
+    "Терезе сыртында қосымша шам тұруы мүмкін, кадрдан анықталмайды."
+  ],
+  "ai_prompt_en": "Natural daytime interior, a person standing beside a large window at camera right, broad soft daylight filtered through thin white curtains, gentle wraparound shadows falling to camera left about two stops darker, neutral pale walls returning a faint soft fill, clean air without haze, balanced neutral colour with slightly cool highlights, 35mm lens at eye level, medium shot with moderate depth of field, calm realistic documentary atmosphere, delicate skin tones, soft contrast, no visible artificial lamps"
+}

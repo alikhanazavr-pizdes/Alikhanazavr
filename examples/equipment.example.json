@@ -1,0 +1,5 @@
+[
+  { "name": "LED панель 200W", "source_type": "led", "power_w": 200, "cct_min": 2700, "cct_max": 6500, "lux_1m": 10000, "quantity": 1, "modifiers": ["софтбокс 90 см"] },
+  { "name": "LED түтік 60 см", "source_type": "led", "power_w": 20, "cct_min": 2700, "cct_max": 6500, "lux_1m": 1200, "quantity": 2, "modifiers": [] },
+  { "name": "Вольфрам френель 300W", "source_type": "tungsten", "power_w": 300, "cct_min": 3200, "cct_max": 3200, "lux_1m": 6000, "quantity": 1, "modifiers": [] }
+]
