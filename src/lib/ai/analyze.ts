@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { matchTechniques } from "../techniques/match";
+import type { TechniqueCard } from "../techniques/cards";
 import { computeSources } from "../lighting/compute";
 import { checkConsistency } from "../lighting/consistency";
 import { AiResult, type ComputedSource } from "../lighting/schema";
@@ -28,11 +30,23 @@ function validate(text: string, check: (r: AiResult) => string[]): { data: AiRes
   return { data: errors.length ? null : parsed.data, errors };
 }
 
+export type AnalyzeOptions = {
+  /** Cards the review may choose from. Without cards no technique is reported. */
+  cards?: readonly TechniqueCard[];
+  onReview?: () => Promise<void>;
+};
+
+/** What the review model needs from a card; Russian and Kazakh texts say the same. */
+const cardForPrompt = (c: TechniqueCard) => ({
+  id: c.id, name: c.name_ru, visual_signs: c.visual_signs?.ru ?? null, setup: c.setup?.ru ?? null,
+});
+
 /** Analysis, review, then maths. One repair request is allowed for the whole run. */
 export async function analyze(
   provider: AiProvider,
   frames: readonly Frame[],
   conditions: AnalysisConditions,
+  options: AnalyzeOptions = {},
 ): Promise<Analysis> {
   const usage = { model: "", input_tokens: 0, output_tokens: 0, cost_usd: 0 as number | null };
   let repairsLeft = 1;
@@ -60,8 +74,8 @@ export async function analyze(
   let ai = await ask(system, "Analyse the attached frames.", () => []);
 
   if (ai.readable) {
-    // Technique cards arrive in stage 5; until then no technique may be reported.
-    const cards: { id: string }[] = [];
+    await options.onReview?.();
+    const cards = matchTechniques(ai, options.cards ?? []);
     const check = (r: AiResult) =>
       checkConsistency(
         { ...r, techniques: cards.length ? r.techniques : [] },
@@ -72,7 +86,7 @@ export async function analyze(
         },
       );
     // The rules of the first prompt (axes, units, language) still apply, so it stays as the system prompt.
-    ai = await ask(system, reviewPrompt(JSON.stringify(ai), cards), check);
+    ai = await ask(system, reviewPrompt(JSON.stringify(ai), cards.map(cardForPrompt)), check);
     if (cards.length === 0) ai = { ...ai, techniques: [] };
   }
 

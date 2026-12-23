@@ -1,9 +1,12 @@
 node_modules/
-out/
+/out/
 .env
 .env.local
 .env.*.local
 *.tsbuildinfo
 .next/
 .netlify/
-frames/
+/frames/
+next-env.d.ts
+test-results/
+playwright-report/

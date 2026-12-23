@@ -1,8 +1,10 @@
-import tseslint from "typescript-eslint";
+import next from "eslint-config-next/core-web-vitals";
+import typescript from "eslint-config-next/typescript";
 
-export default tseslint.config(
-  { ignores: ["node_modules", "out", ".next"] },
-  ...tseslint.configs.recommended,
+export default [
+  { ignores: ["node_modules", "out", ".next", ".netlify", "supabase", "next-env.d.ts", "test-results", "playwright-report"] },
+  ...next,
+  ...typescript,
   {
     // Lighting maths must stay pure: no network, database or React.
     files: ["src/lib/lighting/**"],
@@ -11,4 +13,4 @@ export default tseslint.config(
       "no-restricted-imports": ["error", { patterns: ["react*", "next*", "@supabase/*", "node:*", "../ai/*"] }],
     },
   },
-);
+];

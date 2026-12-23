@@ -1,0 +1,177 @@
+{
+  "readable": true,
+  "scene": {
+    "summary": "Ночная квартира. Актёр сидит в холодном мягком свете со стороны окна, позади горит тёплая настольная лампа.",
+    "style": "low-key",
+    "contrast_stops": 3.5,
+    "atmosphere": "light-haze"
+  },
+  "camera": {
+    "distance_m": 2.5,
+    "height_m": 1.3,
+    "focal_mm": 50
+  },
+  "evidence": [
+    {
+      "id": "e1",
+      "observation": "Тень от носа падает к правой стороне кадра, край мягкий."
+    },
+    {
+      "id": "e2",
+      "observation": "В глазах прямоугольный блик, слева вверху."
+    },
+    {
+      "id": "e3",
+      "observation": "Правая сторона лица темнее левой примерно на 3 стопа."
+    },
+    {
+      "id": "e4",
+      "observation": "По правому краю волос и плеча идёт тонкий тёплый контур."
+    },
+    {
+      "id": "e5",
+      "observation": "На фоне видна включённая настольная лампа, вокруг неё тёплый свет."
+    },
+    {
+      "id": "e6",
+      "observation": "Светлые участки лица холодные, голубоватые."
+    }
+  ],
+  "sources": [
+    {
+      "id": "key",
+      "role": "key",
+      "visible_in_frame": false,
+      "fixture": "LED панель 200W",
+      "source_type": "led",
+      "modifier": "софтбокс 90 см",
+      "azimuth_deg": -55,
+      "distance_m": 1.8,
+      "height_m": 2.0,
+      "quality": "soft",
+      "wb_offset_mired": -40,
+      "stops_vs_key": 0,
+      "confidence": "high",
+      "evidence_ids": [
+        "e1",
+        "e2",
+        "e6"
+      ],
+      "budget_alternative": "Любая LED-панель через белую занавеску."
+    },
+    {
+      "id": "rim",
+      "role": "rim",
+      "visible_in_frame": false,
+      "fixture": "Вольфрамовый френель 300W",
+      "source_type": "tungsten",
+      "modifier": null,
+      "azimuth_deg": 145,
+      "distance_m": 2.5,
+      "height_m": 2.2,
+      "quality": "hard",
+      "wb_offset_mired": 80,
+      "stops_vs_key": -1,
+      "confidence": "medium",
+      "evidence_ids": [
+        "e4"
+      ],
+      "budget_alternative": "Домашняя лампа с рефлектором и тёплой лампочкой."
+    },
+    {
+      "id": "fill",
+      "role": "fill",
+      "visible_in_frame": false,
+      "fixture": "LED трубка 60 см",
+      "source_type": "led",
+      "modifier": null,
+      "azimuth_deg": 60,
+      "distance_m": 2.4,
+      "height_m": 1.2,
+      "quality": "medium",
+      "wb_offset_mired": -20,
+      "stops_vs_key": -3,
+      "confidence": "low",
+      "evidence_ids": [
+        "e3"
+      ],
+      "budget_alternative": "Лист белого пенопласта."
+    },
+    {
+      "id": "lamp",
+      "role": "practical",
+      "visible_in_frame": true,
+      "fixture": "Настольная лампа",
+      "source_type": "tungsten",
+      "modifier": null,
+      "azimuth_deg": 165,
+      "distance_m": 3.2,
+      "height_m": 0.9,
+      "quality": "medium",
+      "wb_offset_mired": 150,
+      "stops_vs_key": -0.5,
+      "confidence": "high",
+      "evidence_ids": [
+        "e5"
+      ],
+      "budget_alternative": "Обычная настольная лампа с диммером."
+    }
+  ],
+  "grip": [
+    {
+      "type": "flag",
+      "azimuth_deg": -95,
+      "distance_m": 1.2,
+      "purpose": "Не пустить рисующий свет на заднюю стену."
+    },
+    {
+      "type": "curtain",
+      "azimuth_deg": -150,
+      "distance_m": 3.0,
+      "purpose": "Закрыть посторонний свет с улицы."
+    }
+  ],
+  "techniques": [],
+  "setup_steps": [
+    {
+      "order": 1,
+      "source_id": "lamp",
+      "action": "Поставьте настольную лампу и убавьте её яркость.",
+      "check": "На мониторе лампа не выбита в белое, её край виден."
+    },
+    {
+      "order": 2,
+      "source_id": "key",
+      "action": "Поставьте софтбокс слева, выше уровня глаз.",
+      "check": "Тень от носа уходит вправо вниз, в глазах есть блик."
+    },
+    {
+      "order": 3,
+      "source_id": "rim",
+      "action": "Направьте френель справа сзади на плечо.",
+      "check": "На волосах и плече появляется тонкий тёплый контур."
+    },
+    {
+      "order": 4,
+      "source_id": "fill",
+      "action": "Включите трубку справа на небольшой мощности.",
+      "check": "На теневой стороне глаз едва виден, но не проваливается в чёрное."
+    },
+    {
+      "order": 5,
+      "source_id": null,
+      "action": "Поставьте флаг рядом с рисующим светом.",
+      "check": "Задняя стена остаётся тёмной."
+    }
+  ],
+  "safety_notes": [
+    "Положите мешок с песком на каждый статив.",
+    "Вольфрамовый прибор сильно греется: держите его подальше от штор, работайте в перчатках.",
+    "Приклейте кабели лентой там, где ходят люди."
+  ],
+  "grading_notes": "Голубой оттенок в тенях мог появиться при цветокоррекции.",
+  "uncertainties": [
+    "Вместо заполняющего прибора это может быть свет, отражённый от стены."
+  ],
+  "ai_prompt_en": "Low-key night interior, a person seated in a quiet apartment, soft cool window-like key light from high camera left, gentle falloff across the face with the far side about three stops darker, thin warm hard rim light on the hair and shoulder from behind right, small glowing table lamp in the background, light haze catching the lamp glow, deep but readable shadows, muted cool and amber palette, 50mm lens, shallow depth of field, eye-level medium shot, calm and intimate cinematic atmosphere, fine film grain"
+}
