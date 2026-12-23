@@ -6,6 +6,16 @@ import { supabaseStore } from "../backend/supabase";
 import type { UserStore } from "../backend/types";
 import { env, showDraftTechniques } from "./env";
 
+/**
+ * Error messages can contain text the user typed, so they are not logged. The exception
+ * is a rejected request (4xx): that message is about its format, not its content.
+ */
+function describe(error: unknown): string {
+  if (error instanceof AiError) return error.code;
+  const { name, status, message } = error as Error & { status?: number };
+  return status && status >= 400 && status < 500 ? `${name} ${status} ${message.slice(0, 300)}` : `${name} ${status ?? ""}`;
+}
+
 /** Runs one queued analysis to the end. Safe to call twice: only the first call gets the job. */
 export async function runAnalysis(store: UserStore, id: string): Promise<void> {
   if (!(await store.claim(id))) return;
@@ -30,9 +40,8 @@ export async function runAnalysis(store: UserStore, id: string): Promise<void> {
     );
     await store.finish(id, analysis);
   } catch (error) {
-    // Never log the message: it can contain text the user typed.
-    console.error("analysis failed", id, error instanceof AiError ? error.code : (error as Error)?.name);
-    await store.fail(id, error instanceof AiError ? error.code : "ai_unavailable", aiCalled);
+    console.error("analysis failed", id, describe(error));
+    await store.fail(id, error instanceof AiError ? error.code : `ai_unavailable: ${describe(error)}`, aiCalled);
   }
 }
 

@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { z } from "zod";
 import { renderDiagram } from "../../scripts/lib/diagram-svg";
 import { renderReport } from "../../scripts/lib/report";
 import { analyze } from "../../src/lib/ai/analyze";
+import { withoutLimits } from "../../src/lib/ai/gemini-schema";
 import { MOCK_FIXTURES, createMockProvider } from "../../src/lib/ai/mock";
 import { costUsd } from "../../src/lib/ai/pricing";
 import { analysisPrompt, reviewPrompt, type AnalysisConditions } from "../../src/lib/ai/prompts";
@@ -129,4 +131,11 @@ describe("prompts, pricing, diagram", () => {
     expect(svg).not.toContain("<script>");
     expect(svg).toContain("stroke-dasharray");
   });
+});
+
+it("sends Gemini a schema without limits, keeping them as text", () => {
+  const schema = JSON.stringify(withoutLimits(z.toJSONSchema(AiResult)));
+  expect(schema).not.toMatch(/"(minimum|maximum|minItems|maxItems|\$schema)":/);
+  expect(schema).toContain("minimum -180, maximum 180");
+  expect(schema).toContain("azimuth_deg");
 });

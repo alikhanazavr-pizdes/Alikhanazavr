@@ -105,7 +105,12 @@ export function supabaseStore(client: SupabaseClient, user: User, jobSecret: str
       return check(await client.from("feedback").select("source_id,is_correct").eq("analysis_id", id)) as Feedback[];
     },
     async saveFeedback(id, feedback) {
-      check(await client.from("feedback").upsert({ analysis_id: id, ...feedback }, { onConflict: "analysis_id,source_id" }));
+      // Not an upsert: that would need the right to rewrite analysis_id, which users do not have.
+      const { source_id, ...answer } = feedback;
+      const updated = check(
+        await client.from("feedback").update(answer).eq("analysis_id", id).eq("source_id", source_id).select("id"),
+      );
+      if (updated.length === 0) check(await client.from("feedback").insert({ analysis_id: id, ...feedback }));
     },
     async listTechniques() {
       return check(await client.from("techniques").select("*")) as TechniqueCard[];

@@ -16,7 +16,8 @@ export const GET = route<{ id: string }>(async (_request, { id }) => {
     await store.fail(id, "timeout", true);
     row = (await store.getAnalysis(id)) ?? row;
   }
-  if (row.status !== "done") return { id, status: row.status, error_code: row.error_code };
+  // The part after the colon is for the site's owner, who reads it in the database.
+  if (row.status !== "done") return { id, status: row.status, error_code: row.error_code?.split(":")[0] ?? null };
 
   const [frames, feedback, techniques, equipment] = await Promise.all([
     store.listFrames(id), store.listFeedback(id), store.listTechniques(), store.listEquipment(),
